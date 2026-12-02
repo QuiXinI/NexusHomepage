@@ -1,0 +1,15 @@
+{
+  "name": "CharacterNexus",
+  "short_name": "CharacterNexus",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#141218",
+  "theme_color": "#141218",
+  "icons": [
+    {
+      "src": "logo-fg.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png"
+    }
+  ]
+}
