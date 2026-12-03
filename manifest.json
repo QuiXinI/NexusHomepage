@@ -1,6 +1,6 @@
 {
-  "name": "CharacterNexus",
-  "short_name": "CharacterNexus",
+  "name": "Character Nexus — Home",
+  "short_name": "Nexus Home",
   "start_url": "index.html",
   "display": "standalone",
   "background_color": "#141218",
