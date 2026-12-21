@@ -570,6 +570,131 @@ h2.sec {
   color: var(--on-surface);
 }
 
+/* Pricing Tiers */
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-top: 32px;
+  align-items: stretch;
+}
+
+.tier {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  background: var(--surface-container);
+  border-radius: 28px;
+  border: 1.5px solid transparent;
+}
+
+.tier:nth-child(1) {
+  border-radius: 40px 16px 40px 16px;
+}
+
+.tier:nth-child(3) {
+  border-radius: 16px 40px 16px 40px;
+}
+
+.tier h2 {
+  font-size: 1.35rem;
+}
+
+.tier-for {
+  color: var(--on-surface-variant);
+  font-style: italic;
+}
+
+.tier-price {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.tier-price .amount {
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.tier-price .per {
+  color: var(--on-surface-variant);
+}
+
+.tier ul {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin: 8px 0 16px;
+}
+
+.tier li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--on-surface-variant);
+}
+
+.tier li .material-symbols-rounded {
+  font-size: 20px;
+  color: var(--primary);
+  margin-top: 2px;
+}
+
+.tier .btn {
+  margin-top: auto;
+  justify-content: center;
+}
+
+.tier.featured {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  border-color: var(--primary);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+}
+
+.tier.featured .tier-for,
+.tier.featured li,
+.tier.featured .tier-price .per {
+  color: var(--on-primary-container);
+  opacity: 0.85;
+}
+
+.tier.featured li .material-symbols-rounded {
+  color: var(--primary);
+}
+
+.tier-flag {
+  position: absolute;
+  top: -14px;
+  left: 24px;
+  padding: 4px 16px;
+  border-radius: 100px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* THE SMALL PRINT */
+h2.sec.shout {
+  text-transform: uppercase;
+  font-size: clamp(2.6rem, 8vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.small-print-note {
+  font-size: 0.32em;
+  font-weight: 500;
+  text-transform: none;
+  opacity: 0.65;
+  vertical-align: middle;
+}
+
 /* Footer */
 footer {
   max-width: 1120px;
