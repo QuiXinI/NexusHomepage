@@ -129,7 +129,7 @@
         <h2><b>3</b>Google Drive access</h2>
         <p>The App requests a single Google API scope: <code>www.googleapis.com/auth/drive.file</code>.</p>
         <p>It allows the App to see and modify <strong>only files that the App itself created or that you explicitly opened through it</strong>. Other files in your Drive are not accessible to the App.</p>
-        <p>This access is used solely to save, load, and synchronize your characters, portraits, and glossary data.</p>
+        <p>This access is used solely to save, load, and synchronize your characters and their portraits.</p>
       </section>
 
       <section>
@@ -145,7 +145,7 @@
 
       <section>
         <h2><b>5</b>Sharing files with others</h2>
-        <p>When you send a character file to someone, you do so yourself. The recipient receives a copy and may use it at their discretion. The developer does not control files you send and is not responsible for recipients’ actions.</p>
+        <p>When you enable “Anyone with the link” for a character, the App sets Google Drive permission <code>anyone: writer</code> on that file and generates a link containing its ID and resource key. Anyone who receives this link can open and edit the same file on Drive and see updates made by other participants. The first time a recipient opens the file, Google asks them to grant the App per-file access. Switching the mode back to “Only me” removes public link permission, but does not delete local copies already saved by other people. Sending static files or backups outside link mode works as usual and is done by you directly.</p>
       </section>
 
       <section>
@@ -209,7 +209,7 @@
         <h2><b>3</b>Доступ к Google Диску</h2>
         <p>Приложение запрашивает единственный доступ Google API: <code>www.googleapis.com/auth/drive.file</code>.</p>
         <p>Он позволяет Приложению видеть и изменять <strong>только те файлы, которые Приложение само создало или которые вы явно открыли через него</strong>. Остальные файлы на вашем Диске Приложению недоступны.</p>
-        <p>Этот доступ используется только для сохранения, загрузки и синхронизации ваших персонажей, портретов и данных глоссария.</p>
+        <p>Этот доступ используется только для сохранения, загрузки и синхронизации ваших персонажей и их портретов.</p>
       </section>
 
       <section>
@@ -225,7 +225,7 @@
 
       <section>
         <h2><b>5</b>Передача файлов другим людям</h2>
-        <p>Когда вы отправляете файл персонажа другому человеку, вы делаете это самостоятельно. Получатель получает копию файла и распоряжается ею на своё усмотрение. Разработчик не контролирует отправленные вами файлы и не отвечает за действия получателей.</p>
+        <p>Когда вы включаете режим «Доступно всем, у кого есть ссылка», Приложение выставляет для файла на Google Диске разрешение <code>anyone: writer</code> и формирует ссылку с ID файла и его resource key. Любой, кому вы передали эту ссылку, сможет открыть тот же самый файл и редактировать его, а правки участников будут синхронизироваться. При первом открытии Google попросит у получателя разовый доступ Приложения к этому файлу. Переключение обратно в «Доступно только мне» удаляет публичное разрешение по ссылке, но уже сохранённые другими людьми локальные копии остаются у них. Отправка статичных файлов (.cb) вне режима ссылки происходит так же, как раньше — лично вами.</p>
       </section>
 
       <section>
@@ -305,7 +305,7 @@
 
       <section>
         <h2><b>5</b>Dateien mit anderen teilen</h2>
-        <p>Wenn du eine Charakterdatei an jemanden schickst, tust du das selbst. Der Empfänger erhält eine vollständige Kopie und kann nach eigenem Ermessen damit umgehen. Der Entwickler kontrolliert von dir gesendete Dateien nicht und haftet nicht für das Handeln der Empfänger.</p>
+        <p>Wenn du den Modus „Für alle mit dem Link“ aktivierst, setzt die App für diese Datei in Google Drive die Berechtigung <code>anyone: writer</code> und erstellt einen Link mit Datei-ID und Resource Key. Jede Person mit diesem Link kann dieselbe Datei öffnen und gemeinsam bearbeiten. Beim ersten Öffnen bittet Google den Empfänger um den einmaligen Zugriff der App auf genau diese Datei. Beim Zurückschalten auf „Nur ich“ wird die Link-Berechtigung entfernt; bereits lokal gespeicherte Kopien anderer bleiben bei ihnen.</p>
       </section>
 
       <section>

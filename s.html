@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Персонаж для Character Nexus</title>
+  <link rel="icon" type="image/png" href="logo-fg.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0">
+  <style>
+    body { min-height: 100vh; margin: 0; display: flex; align-items: center; justify-content: center; background: #141218; color: #f2ecf4; font-family: 'Segoe UI', system-ui, sans-serif; }
+    .share-card { width: min(540px, calc(100% - 32px)); background: #1d1a22; border: 1px solid rgba(255,255,255,.09); border-radius: 28px; padding: 32px; box-sizing: border-box; box-shadow: 0 24px 80px rgba(0,0,0,.45); text-align: center; }
+    .share-logo { width: 84px; height: 84px; border-radius: 22px; margin-bottom: 12px; }
+    .share-kicker { color: #d0bcff; font-size: 14px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+    h1 { font-size: 28px; line-height: 1.25; margin: 0 0 12px; overflow-wrap: anywhere; }
+    .muted { color: #c9c2d2; font-size: 15px; line-height: 1.55; margin: 0 0 22px; }
+    .actions { display: flex; flex-direction: column; gap: 12px; }
+    .share-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; box-sizing: border-box; padding: 15px 18px; border-radius: 16px; font-size: 16px; font-weight: 650; text-decoration: none; cursor: pointer; border: 1px solid transparent; transition: transform .15s ease, filter .15s ease; }
+    .share-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .share-btn.primary { background: #d0bcff; color: #381e72; }
+    .share-btn.secondary { background: rgba(208,188,255,.12); color: #f2ecf4; border-color: rgba(208,188,255,.25); }
+    .share-btn.tertiary { background: transparent; color: #d0bcff; border-color: rgba(255,255,255,.14); }
+    .note { margin-top: 22px; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.045); color: #c9c2d2; font-size: 13px; line-height: 1.55; text-align: left; }
+    .status-line { min-height: 20px; color: #d0bcff; font-size: 13px; margin: 0 0 14px; }
+    .home-link { display: inline-block; margin-top: 20px; color: #c9c2d2; font-size: 13px; text-decoration: none; }
+    .home-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="share-card">
+    <img class="share-logo" src="logo-fg.png" alt="Character Nexus">
+    <div class="share-kicker">Character Nexus · Google Drive</div>
+    <h1 id="shareTitle">Персонаж по ссылке</h1>
+    <p class="muted" id="shareDescription">Откройте персонажа в установленном приложении или добавьте его прямо в веб-версию. Вы и другие участники сможете редактировать одного и того же персонажа.</p>
+    <div class="status-line" id="statusLine">Пробуем найти установленный Character Nexus…</div>
+    <div class="actions" id="actionsBlock" hidden>
+      <a class="share-btn primary" id="openAppBtn" href="#">
+        <span class="material-symbols-rounded">open_in_app</span>
+        Открыть в приложении Character Nexus
+      </a>
+      <a class="share-btn secondary" id="openWebBtn" href="#">
+        <span class="material-symbols-rounded">language</span>
+        Добавить в веб-версию
+      </a>
+      <a class="share-btn tertiary" href="https://github.com/QuiXinI/CharacterNexus/releases/latest" target="_blank" rel="noopener">
+        <span class="material-symbols-rounded">download</span>
+        Скачать Character Nexus
+      </a>
+    </div>
+    <div class="note">
+      <strong>Почему Google просит подтверждение:</strong> приложение использует минимальное разрешение <code>drive.file</code>. При первом открытии чужого персонажа Google один раз попросит выбрать этот файл и дать к нему доступ — приложение не получает доступ ко всему вашему Диску.<br><br>
+      Если у вас несколько устройств, войдите в тот же аккаунт Google в <em>Настройки → Аккаунты</em>: персонаж появится в списке для загрузки и там.
+    </div>
+    <a class="home-link" href="index.html">← На главную NexusHomepage</a>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const fileId = params.get('f') || params.get('shareFile') || '';
+      const resourceKey = params.get('r') || params.get('resourceKey') || '';
+      const name = params.get('n') || params.get('name') || '';
+      const validId = /^[A-Za-z0-9_-]{10,200}$/.test(fileId);
+
+      const titleEl = document.getElementById('shareTitle');
+      const statusEl = document.getElementById('statusLine');
+      const actionsEl = document.getElementById('actionsBlock');
+
+      if (name) {
+        titleEl.textContent = name;
+        document.title = name + ' — Character Nexus';
+      }
+
+      actionsEl.hidden = false;
+
+      if (!validId) {
+        statusEl.textContent = 'В ссылке отсутствует корректный идентификатор файла. Попросите отправителя прислать ссылку заново.';
+        statusEl.style.color = '#ffb4ab';
+        document.getElementById('openAppBtn').style.display = 'none';
+        document.getElementById('openWebBtn').style.display = 'none';
+        return;
+      }
+
+      function buildQuery() {
+        const q = new URLSearchParams();
+        q.set('f', fileId);
+        if (resourceKey) q.set('r', resourceKey);
+        if (name) q.set('n', name);
+        return q.toString();
+      }
+
+      const q = buildQuery();
+      const deepLink = 'characternexus://drive?' + q;
+      const webLink = 'https://quixini.github.io/CharacterNexus/?' + q;
+
+      const openAppBtn = document.getElementById('openAppBtn');
+      openAppBtn.href = deepLink;
+      openAppBtn.addEventListener('click', function () {
+        statusEl.textContent = 'Если браузер спросит разрешение открыть Character Nexus — подтвердите.';
+      });
+      document.getElementById('openWebBtn').href = webLink;
+
+      // Try handing off to the native app immediately. Browsers show their own
+      // confirmation prompt when the custom protocol is registered.
+      setTimeout(function () {
+        try {
+          const a = document.createElement('a');
+          a.href = deepLink;
+          a.style.display = 'none';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        } catch (e) {}
+        statusEl.textContent = 'Приложение не открылось? Выберите «Открыть» ещё раз или «Добавить в веб-версию».';
+      }, 500);
+    })();
+  </script>
+</body>
+</html>
