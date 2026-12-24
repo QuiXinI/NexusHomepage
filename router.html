@@ -32,7 +32,7 @@
     <div class="share-kicker">Character Nexus · Google Drive</div>
     <h1 id="shareTitle">Персонаж по ссылке</h1>
     <p class="muted" id="shareDescription">Откройте персонажа в установленном приложении или добавьте его прямо в веб-версию. Вы и другие участники сможете редактировать одного и того же персонажа.</p>
-    <div class="status-line" id="statusLine">Пробуем найти установленный Character Nexus…</div>
+    <div class="status-line" id="statusLine">Выберите, как открыть персонажа</div>
     <div class="actions" id="actionsBlock" hidden>
       <a class="share-btn primary" id="openAppBtn" href="#">
         <span class="material-symbols-rounded">open_in_app</span>
@@ -49,7 +49,7 @@
     </div>
     <div class="note">
       <strong>Почему Google просит подтверждение:</strong> приложение использует минимальное разрешение <code>drive.file</code>. При первом открытии чужого персонажа Google один раз попросит выбрать этот файл и дать к нему доступ — приложение не получает доступ ко всему вашему Диску.<br><br>
-      Если у вас несколько устройств, войдите в тот же аккаунт Google в <em>Настройки → Аккаунты</em>: персонаж появится в списке для загрузки и там.
+      Персонаж редактируется по ссылке сразу на Google Диске владельца, поэтому переносить его между своими устройствами можно этой же ссылкой. Отдельный файл <code>.cb</code> тоже сохраняет вшитую ссылку: при его открытии приложение предложит оставить привязку к этому файлу или убрать её и синхронизировать персонажа со своим Диском.
     </div>
     <a class="home-link" href="index.html">← На главную NexusHomepage</a>
   </main>
@@ -99,20 +99,6 @@
         statusEl.textContent = 'Если браузер спросит разрешение открыть Character Nexus — подтвердите.';
       });
       document.getElementById('openWebBtn').href = webLink;
-
-      // Try handing off to the native app immediately. Browsers show their own
-      // confirmation prompt when the custom protocol is registered.
-      setTimeout(function () {
-        try {
-          const a = document.createElement('a');
-          a.href = deepLink;
-          a.style.display = 'none';
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-        } catch (e) {}
-        statusEl.textContent = 'Приложение не открылось? Выберите «Открыть» ещё раз или «Добавить в веб-версию».';
-      }, 500);
     })();
   </script>
 </body>
